@@ -1,3 +1,0 @@
-(fp_lib_table (version 7)
- (lib (name "Baseboard")(type "KiCad")(uri "${KIPRJMOD}/Baseboard.pretty")(options "")(descr "Baseboard footprints"))
-)
