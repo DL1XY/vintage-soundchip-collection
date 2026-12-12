@@ -5,6 +5,8 @@
 
 My personal collection of vintage sound and speech chips from the 1970s to the early 1990s. Browse by part number for chip photos, datasheets, service manuals, and notes for building your own circuits. Each chip page also has a short story about where it showed up or what people got it to do.
 
+See [Document credits](CREDITS.md) for publication and archive links for the collected documents.
+
 ## Circuit projects
 
 - **UM6526P1 PAL TIA / ESP32 (Rev. A)**. Prototype design with structural checks. [Schematic PDF](CO10444_TIA/TIA_UM6526P1_Schematic_RevA_EN.pdf) · [Project files and verification notes](CO10444_TIA/TIA_UM6526P1_RevA_EN/README.md)
