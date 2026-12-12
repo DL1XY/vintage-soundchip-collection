@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VRC6 pinout - NESdev Wiki</title>
+<style>
+body { font: 1rem/1.5 system-ui, sans-serif; max-width: 62rem; margin: 2rem auto; padding: 0 1rem; }
+pre { overflow: auto; padding: 0.75rem; background: #f3f4f6; }
+table { border-collapse: collapse; }
+td, th { border: 1px solid #b2b7bd; padding: 0.2rem 0.45rem; }
+.printfooter { margin-top: 2rem; overflow-wrap: anywhere; }
+</style>
+</head>
+<body>
+<h1>VRC6 pinout - NESdev Wiki</h1><div class="mw-content-ltr mw-parser-output" lang="en" dir="ltr"><p>Konami <a href="https://www.nesdev.org/wiki/VRC6" title="VRC6">VRC6</a>: 48-pin 0.6" PDIP marked "053328 VRC VI", "053329 VRC VI", or "053330 VRC VI" (iNES Mappers <a href="https://www.nesdev.org/wiki/INES_Mapper_024" class="mw-redirect" title="INES Mapper 024">24</a> and <a href="https://www.nesdev.org/wiki/INES_Mapper_026" class="mw-redirect" title="INES Mapper 026">26</a>)
+</p><p>The Die of "053330" contains the markings "SLA7340 C3T0", a 1.5µ 2-metal-layer CMOS high speed gate array made by S-MOS Systems, a Seiko-Epson affiliate.
+</p>
+<pre>                 .---\/---.  
+          GND -&gt; | 01  48 | -- +5V
+       AUD D1 &lt;- | 02  47 | -&gt; AUD D0   
+       AUD D3 &lt;- | 03  46 | -&gt; AUD D2
+       AUD D5 &lt;- | 04  45 | -&gt; AUD D4
+ (fr) CPU A12 -&gt; | 05  44 | -&gt; PRG A16 (r)
+  (f) CPU A14 -&gt; | 06  43 | &lt;- CPU A13 (f)
+       (f) M2 -&gt; | 07  42 | -&gt; PRG A17 (r)
+  (r) PRG A14 &lt;- | 08  41 | -&gt; PRG A15 (r)
+ (fr) CPU  A1 -&gt; | 09  40 | -&gt; PRG A13 (r)
+ (fr) CPU  A0 -&gt; | 10  39 | &lt;- CPU D7 (fr)
+ (fr) CPU  D0 -&gt; | 11  38 | &lt;- CPU D6 (fr)
+ (fr) CPU  D1 -&gt; | 12  37 | &lt;- CPU D5 (fr)
+ (fr) CPU  D2 -&gt; | 13  36 | &lt;- CPU D4 (fr)
+  (r) PRG /CE &lt;- | 14  35 | &lt;- CPU D3 (fr)
+      (f) R/W -&gt; | 15  34 | &lt;- /ROMSEL (f)
+     WRAM /CE &lt;- | 16  33 | -&gt; /IRQ (f)
+  (r) CHR /CE &lt;- | 17  32 | -&gt; CIRAM /CE (f)
+  (f) PPU /RD -&gt; | 18  31 | &lt;- PPU A10 (f)
+  (f) PPU A13 -&gt; | 19  30 | &lt;- PPU A11 (f)
+  (r) CHR A16 &lt;- | 20  29 | &lt;- PPU A12 (f)
+  (r) CHR A15 &lt;- | 21  28 | -&gt; CHR A17 (r)
+  (r) CHR A12 &lt;- | 22  27 | -&gt; CHR A14 (r)
+  (r) CHR A11 &lt;- | 23  26 | -&gt; CHR A13 (r)
+          GND -- | 24  25 | -&gt; CHR/CIRAM A10 (r)
+                 `--------'
+ 
+ 1: On packages 053328 and 053330, ground supply. On 053329, an unknown input
+ 2-4, 45-47: goes to a 6 bit DAC, and then mixed with system audio
+   The DAC is a 6-bit R-2R SIP resistor array with an additional internal 2K resistor in series to the output.<a rel="nofollow" class="external autonumber" href="https://www.nesdev.org/vrcvi.txt">[1]</a>
+                 3K     3K     3K     3K     3K            2K
+       +------+-\/\/-+-\/\/-+-\/\/-+-\/\/-+-\/\/-+------+-\/\/-+
+       |      |      |      |      |      |      |      |      |
+       \      \      \      \      \      \      \      |      |
+       /      /      /      /      /      /      /      |      |
+       \ 6K   \ 6K   \ 6K   \ 6K   \ 6K   \ 6K   \ 6K   |      |
+       /      /      /      /      /      /      /      |      |
+       |      |      |      |      |      |      |      |      |
+       O      O      O      O      O      O      O      O      O
+      GND     D0     D1     D2     D3     D4     D5   To RF  From 2A03
+                                                   (Cart.46) (Cart.45)
+
+ 9,10: VRC6a (Mapper 24: Akumajou Densetsu) is shown.  For VRC6b (Mapper 26: Madara, Esper Dream 2), these pins are swapped.
+ 16: passes through a small pulse-shaping network consisting of a resistor, diode, and capacitor.
+ 32: The VRC6 supports ROM nametables.
+</pre>
+<!-- 
+NewPP limit report
+Cached time: 20261212114956
+Cache expiry: 86400
+Reduced expiry: false
+Complications: []
+CPU time usage: 0.004 seconds
+Real time usage: 0.006 seconds
+Preprocessor visited node count: 1/1000000
+Revision size: 2727/2097152 bytes
+Post‐expand include size: 0/2097152 bytes
+Template argument size: 0/2097152 bytes
+Highest expansion depth: 1/100
+Expensive parser function count: 0/100
+Unstrip recursion depth: 0/20
+Unstrip post‐expand size: 0/5000000 bytes
+-->
+<!--
+Transclusion expansion time report (%,ms,calls,template)
+100.00%    0.000      1 -total
+-->
+
+<!-- Render ID 26794bf9-f622-11f1-b354-fa163e84c383 -->
+
+<!-- Saved in parser cache with key nesdev_db-wiki_:pcache:1165:|#|:idhash:canonical and timestamp 20261212114956 and revision id 22441. Rendering was triggered because: page_view_oldid
+ -->
+</div>
+<div class="printfooter" data-nosnippet="">Retrieved from "<a dir="ltr" href="https://www.nesdev.org/w/index.php?title=VRC6_pinout&amp;oldid=22441">https://www.nesdev.org/w/index.php?title=VRC6_pinout&amp;oldid=22441</a>"</div></body></html>
